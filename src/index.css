@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-[#0a0a1f] text-white;
+    font-family: 'Orbitron', sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+@layer utilities {
+  .vaporwave-gradient {
+    background: linear-gradient(135deg, #FF71CE 0%, #01CDFE 50%, #05FFA1 100%);
+  }
+  
+  .vaporwave-gradient-2 {
+    background: linear-gradient(135deg, #B967FF 0%, #FF71CE 50%, #01CDFE 100%);
+  }
+  
+  .vaporwave-text-gradient {
+    background: linear-gradient(135deg, #FF71CE 0%, #01CDFE 50%, #05FFA1 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .neon-glow {
+    text-shadow: 0 0 10px #FF71CE, 0 0 20px #FF71CE, 0 0 30px #FF71CE;
+  }
+  
+  .neon-border {
+    box-shadow: 0 0 10px #01CDFE, 0 0 20px #01CDFE, 0 0 30px #01CDFE, inset 0 0 10px rgba(1, 205, 254, 0.2);
+  }
+  
+  .vhs-effect {
+    position: relative;
+  }
+  
+  .vhs-effect::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.15),
+      rgba(0, 0, 0, 0.15) 1px,
+      transparent 1px,
+      transparent 2px
+    );
+    pointer-events: none;
+    z-index: 1;
+  }
+  
+  .grid-bg {
+    background-image: 
+      linear-gradient(rgba(1, 205, 254, 0.1) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(1, 205, 254, 0.1) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+  
+  .retro-card {
+    background: rgba(10, 10, 31, 0.8);
+    border: 2px solid;
+    border-image: linear-gradient(135deg, #FF71CE, #01CDFE, #05FFA1) 1;
+    backdrop-filter: blur(10px);
+  }
+  
+  .cinzel {
+    font-family: 'Cinzel', serif;
+  }
+  
+  .pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+  
+  @keyframes pulse-glow {
+    0%, 100% {
+      box-shadow: 0 0 20px #FF71CE, 0 0 40px #FF71CE;
+    }
+    50% {
+      box-shadow: 0 0 30px #01CDFE, 0 0 60px #01CDFE;
+    }
+  }
+  
+  .float-animation {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+  
+  .scan-line {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .scan-line::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #05FFA1, transparent);
+    animation: scan 3s linear infinite;
+  }
+  
+  @keyframes scan {
+    0% {
+      transform: translateY(0);
+    }
+    100% {
+      transform: translateY(100vh);
+    }
+  }
+}
